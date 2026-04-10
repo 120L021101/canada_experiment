@@ -1,0 +1,26 @@
+# Thin subscriber Docker image — packages a pre-built binary
+# Build context must contain the tquic_moq_subscriber binary
+#
+# Usage:
+#   cp /path/to/target/release/tquic_moq_subscriber .
+#   docker build -f Dockerfile.subscriber -t moq-subscriber:latest .
+
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libstdc++6 \
+    libavutil57 \
+    libavformat59 \
+    libavfilter8 \
+    libavdevice59 \
+    libswscale6 \
+    libswresample4 \
+    libavcodec59 \
+    openssl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY tquic_moq_subscriber /usr/local/bin/
+RUN chmod +x /usr/local/bin/tquic_moq_subscriber
+
+ENTRYPOINT ["tquic_moq_subscriber"]

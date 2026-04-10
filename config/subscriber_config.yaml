@@ -1,0 +1,24 @@
+# Subscriber QUIC config
+
+max_idle_timeout: 30000
+enable_multipath: true
+multipath_moq_level: 2
+active_connection_id_limit: 8
+initial_max_streams_uni: 10000
+initial_max_streams_bidi: 100
+initial_max_data: 50000000
+initial_max_stream_data_bidi_local: 100000
+initial_max_stream_data_bidi_remote: 100000
+initial_max_stream_data_uni: 5000000
+multipath_algorithm: "mpmoq"
+frames_per_gop: 50
+
+# enp9s0 = campus network (192.168.0.113)
+# enp10s0 = Starlink (192.168.1.198)
+multipath_paths: ["enp9s0", "enp10s0"]
+multipath_local_addresses:
+  - "192.168.0.113:0"
+  - "192.168.1.198:0"
+multipath_remote_addresses:
+  - "5.75.186.96:4443"
+  - "5.75.186.96:4443"
